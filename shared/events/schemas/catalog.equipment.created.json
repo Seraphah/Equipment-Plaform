@@ -1,0 +1,89 @@
+{
+  "eventType": "catalog.equipment.created",
+  "version": "1.0.0",
+  "schema": {
+    "type": "object",
+    "required": ["equipmentId", "make", "model", "year", "category"],
+    "properties": {
+      "equipmentId": {
+        "type": "string",
+        "description": "Unique equipment identifier"
+      },
+      "make": {
+        "type": "string",
+        "description": "Equipment manufacturer"
+      },
+      "model": {
+        "type": "string", 
+        "description": "Equipment model"
+      },
+      "year": {
+        "type": "integer",
+        "minimum": 1900,
+        "maximum": 2030,
+        "description": "Manufacturing year"
+      },
+      "category": {
+        "type": "string",
+        "enum": ["excavator", "dozer", "loader", "crane", "truck"],
+        "description": "Equipment category"
+      },
+      "serialNumber": {
+        "type": "string",
+        "description": "Manufacturer serial number"
+      },
+      "hours": {
+        "type": "number",
+        "minimum": 0,
+        "description": "Operating hours"
+      },
+      "location": {
+        "type": "object",
+        "properties": {
+          "country": { "type": "string" },
+          "region": { "type": "string" },
+          "city": { "type": "string" }
+        }
+      },
+      "specs": {
+        "type": "object",
+        "description": "Equipment specifications from Spec Dictionary"
+      }
+    },
+    "metadata": {
+      "piiFields": ["location"],
+      "retentionDays": 2555
+    }
+  },
+  "examples": [
+    {
+      "eventId": "01HN123456789ABCDEFGHIJKLMN",
+      "eventType": "catalog.equipment.created",
+      "eventTime": "2024-01-15T10:30:00Z",
+      "producerId": "catalog-service",
+      "tenantId": "tenant-abc123",
+      "traceId": "trace-xyz789",
+      "idempotencyKey": "idem-key-001",
+      "version": "1.0.0",
+      "data": {
+        "equipmentId": "eq-12345",
+        "make": "Caterpillar",
+        "model": "320D",
+        "year": 2018,
+        "category": "excavator",
+        "serialNumber": "CAT12345678",
+        "hours": 2500,
+        "location": {
+          "country": "Canada",
+          "region": "Alberta",
+          "city": "Calgary"
+        },
+        "specs": {
+          "operatingWeight": "20500kg",
+          "bucketCapacity": "1.2m3",
+          "enginePower": "110kW"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "name": "@equipment-platform/data-quality",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Data Quality Module for equipment validation and normalization",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./types": "./src/types/index.js"
+  },
+  "scripts": {
+    "test": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "lint": "eslint src --ext .js,.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@equipment-platform/events": "workspace:*",
+    "@equipment-platform/equipment-schema": "workspace:*",
+    "fuse.js": "^7.0.0",
+    "image-hash": "^5.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@vitest/coverage-v8": "^1.2.0",
+    "eslint": "^8.56.0",
+    "typescript": "^5.3.3",
+    "vitest": "^1.2.0"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "baseUrl": ".",
+    "paths": {
+      "@shared/*": ["shared/*/src"],
+      "@identity-access/*": ["contexts/identity-access/*/src"],
+      "@catalog/*": ["contexts/catalog/*/src"],
+      "@valuation/*": ["contexts/valuation/*/src"],
+      "@distribution/*": ["contexts/distribution/*/src"],
+      "@sales/*": ["contexts/sales/*/src"],
+      "@foundation/*": ["contexts/foundation/*/src"]
+    }
+  },
+  "include": [
+    "contexts/**/*",
+    "shared/**/*"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "build"
+  ]
+}

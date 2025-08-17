@@ -1,0 +1,257 @@
+{
+  "excavators": [
+    {
+      "id": "test-excavator-1",
+      "make": "CATERPILLAR",
+      "model": "320D",
+      "year": 2020,
+      "category": "excavator",
+      "hours": 2500,
+      "serialNumber": "CAT320DTEST001",
+      "price": 185000,
+      "location": "Calgary, AB",
+      "condition": "Good",
+      "description": "Well-maintained excavator with recent service. Perfect for construction and earthmoving.",
+      "images": [
+        {
+          "purpose": "front_left",
+          "filename": "excavator-front-left.jpg",
+          "size": 2048576
+        },
+        {
+          "purpose": "front_right", 
+          "filename": "excavator-front-right.jpg",
+          "size": 1987234
+        },
+        {
+          "purpose": "operator_station",
+          "filename": "excavator-cab.jpg", 
+          "size": 1756432
+        },
+        {
+          "purpose": "serial_plate",
+          "filename": "excavator-serial.jpg",
+          "size": 892145
+        }
+      ],
+      "metadata": {
+        "bucketSize": "1.2 cu yd",
+        "trackPadWidth": "600mm",
+        "operatingWeight": "20500 kg",
+        "auxHydraulics": true,
+        "quickCoupler": false
+      }
+    },
+    {
+      "id": "test-excavator-2", 
+      "make": "KOMATSU",
+      "model": "PC210",
+      "year": 2019,
+      "category": "excavator",
+      "hours": 3200,
+      "serialNumber": "KOM210TEST002",
+      "price": 165000,
+      "location": "Edmonton, AB",
+      "condition": "Fair",
+      "description": "Reliable workhorse with good maintenance history. Some wear but well-functioning.",
+      "images": [
+        {
+          "purpose": "front_left",
+          "filename": "komatsu-front-left.jpg",
+          "size": 2156789
+        }
+      ],
+      "metadata": {
+        "bucketSize": "1.0 cu yd",
+        "trackPadWidth": "600mm",
+        "operatingWeight": "21500 kg"
+      }
+    }
+  ],
+  "wheelLoaders": [
+    {
+      "id": "test-wheelloader-1",
+      "make": "JOHN DEERE",
+      "model": "544K",
+      "year": 2021,
+      "category": "wheelLoader", 
+      "hours": 1850,
+      "serialNumber": "JD544KTEST001",
+      "price": 295000,
+      "location": "Vancouver, BC",
+      "condition": "Excellent",
+      "description": "Low-hour wheel loader with full maintenance records. Includes bucket and forks.",
+      "images": [
+        {
+          "purpose": "front_left",
+          "filename": "wheelloader-front-left.jpg",
+          "size": 2234567
+        },
+        {
+          "purpose": "tire_tread",
+          "filename": "wheelloader-tires.jpg",
+          "size": 1567890
+        }
+      ],
+      "metadata": {
+        "bucketCapacity": "3.5 cu yd",
+        "tireSize": "23.5R25",
+        "operatingWeight": "17200 kg",
+        "transmission": "PowerShift"
+      }
+    }
+  ],
+  "dozers": [
+    {
+      "id": "test-dozer-1",
+      "make": "KOMATSU", 
+      "model": "D65PX",
+      "year": 2018,
+      "category": "dozer",
+      "hours": 4200,
+      "serialNumber": "KOMD65TEST001",
+      "price": 225000,
+      "location": "Winnipeg, MB",
+      "condition": "Good",
+      "description": "Reliable dozer with GPS ready capabilities. Recent undercarriage work completed.",
+      "images": [
+        {
+          "purpose": "front_left",
+          "filename": "dozer-front-left.jpg",
+          "size": 2087654
+        },
+        {
+          "purpose": "blade_edge",
+          "filename": "dozer-blade.jpg",
+          "size": 1456789
+        }
+      ],
+      "metadata": {
+        "bladeWidth": "3.4m",
+        "bladeCapacity": "3.9 cu yd",
+        "operatingWeight": "17800 kg",
+        "ripper": true,
+        "gpsReady": true
+      }
+    }
+  ],
+  "cranes": [
+    {
+      "id": "test-crane-1",
+      "make": "LIEBHERR",
+      "model": "LTM 1060",
+      "year": 2019,
+      "category": "crane",
+      "hours": 2100,
+      "serialNumber": "LIEBTEST001",
+      "price": 850000,
+      "location": "Toronto, ON",
+      "condition": "Excellent",
+      "description": "Mobile crane with excellent lifting capacity. Full inspection records available.",
+      "images": [
+        {
+          "purpose": "front_left",
+          "filename": "crane-front-left.jpg",
+          "size": 2345678
+        },
+        {
+          "purpose": "boom_extension",
+          "filename": "crane-boom.jpg",
+          "size": 1987654
+        },
+        {
+          "purpose": "load_chart",
+          "filename": "crane-chart.jpg",
+          "size": 1234567
+        }
+      ],
+      "metadata": {
+        "maxCapacity": "60 tons",
+        "boomLength": "48m",
+        "counterweight": "12 tons",
+        "outriggers": "8.1m x 8.1m"
+      }
+    }
+  ],
+  "invalidData": [
+    {
+      "id": "test-invalid-1",
+      "make": "INVALID123",
+      "model": "",
+      "year": 2025,
+      "category": "excavator",
+      "hours": -100,
+      "serialNumber": "123",
+      "price": "not_a_number",
+      "location": "",
+      "condition": "Unknown",
+      "description": ""
+    }
+  ],
+  "duplicateTest": {
+    "original": {
+      "id": "test-duplicate-original",
+      "make": "CATERPILLAR",
+      "model": "320D",
+      "year": 2020,
+      "category": "excavator",
+      "hours": 2500,
+      "serialNumber": "DUPLICATE123",
+      "price": 185000,
+      "location": "Calgary, AB"
+    },
+    "duplicate": {
+      "id": "test-duplicate-copy",
+      "make": "CATERPILLAR", 
+      "model": "320D",
+      "year": 2020,
+      "category": "excavator",
+      "hours": 2500,
+      "serialNumber": "DUPLICATE123",
+      "price": 185000,
+      "location": "Calgary, AB"
+    }
+  },
+  "purposeCodes": [
+    "front_left",
+    "front_right", 
+    "rear_left",
+    "rear_right",
+    "operator_station",
+    "serial_plate",
+    "hour_meter",
+    "damage_detail",
+    "bucket_teeth",
+    "bucket_pins",
+    "stick_length",
+    "track_condition",
+    "undercarriage",
+    "quick_coupler",
+    "bucket_edge",
+    "tire_tread",
+    "articulation",
+    "loader_arms",
+    "blade_edge",
+    "ripper_shanks",
+    "sprockets",
+    "boom_extension",
+    "hook_block",
+    "load_chart",
+    "outriggers",
+    "additional_1",
+    "additional_2",
+    "additional_3"
+  ],
+  "qualityScoreThresholds": {
+    "excellent": 90,
+    "good": 70,
+    "fair": 50,
+    "poor": 30
+  },
+  "performanceBenchmarks": {
+    "pageLoadTime": 3000,
+    "imageUploadTime": 10000,
+    "searchTime": 2000,
+    "formValidationTime": 1000
+  }
+}

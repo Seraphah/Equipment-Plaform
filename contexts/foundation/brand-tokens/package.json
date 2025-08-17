@@ -1,0 +1,33 @@
+{
+  "name": "@equipment-platform/brand-tokens",
+  "version": "1.0.0",
+  "description": "Brand Tokens API for white-label support",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./src/index.js",
+      "types": "./src/index.d.ts"
+    },
+    "./css": {
+      "import": "./src/css-generator.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "vitest",
+    "lint": "eslint src/**/*.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@equipment-platform/events": "workspace:*",
+    "color": "^4.2.3"
+  },
+  "devDependencies": {
+    "@types/color": "^3.0.6",
+    "typescript": "^5.3.3",
+    "vitest": "^1.2.0"
+  }
+}

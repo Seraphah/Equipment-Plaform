@@ -1,0 +1,28 @@
+{
+  "name": "@equipment-platform/media-intake",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Media intake system with standardized purpose tags for equipment photos",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./types": "./src/types/index.js"
+  },
+  "scripts": {
+    "test": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "lint": "eslint src --ext .js,.ts"
+  },
+  "dependencies": {
+    "@equipment-platform/events": "workspace:*",
+    "@equipment-platform/storage-provider": "workspace:*",
+    "@equipment-platform/content-moderation": "workspace:*",
+    "@equipment-platform/data-quality": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@vitest/coverage-v8": "^1.2.0",
+    "eslint": "^8.56.0",
+    "vitest": "^1.2.0"
+  }
+}

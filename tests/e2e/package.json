@@ -1,0 +1,73 @@
+{
+  "name": "@equipment-platform/e2e-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "End-to-end tests for Equipment Platform",
+  "scripts": {
+    "test": "cypress run",
+    "test:open": "cypress open",
+    "test:mobile": "detox test",
+    "test:mobile:build": "detox build",
+    "test:mobile:ios": "detox test --configuration ios.sim.debug",
+    "test:mobile:android": "detox test --configuration android.emu.debug",
+    "test:ci": "cypress run --record --key $CYPRESS_RECORD_KEY",
+    "test:headless": "cypress run --headless"
+  },
+  "devDependencies": {
+    "@cypress/grep": "^4.0.1",
+    "cypress": "^13.6.4",
+    "cypress-file-upload": "^5.0.8",
+    "cypress-real-events": "^1.11.0",
+    "detox": "^20.18.3",
+    "@wdio/cli": "^8.29.0",
+    "@wdio/local-runner": "^8.29.0",
+    "@wdio/mocha-framework": "^8.29.0",
+    "@wdio/spec-reporter": "^8.29.0",
+    "webdriverio": "^8.29.0"
+  },
+  "detox": {
+    "testRunner": {
+      "args": {
+        "config": "tests/e2e/mobile/.detoxrc.js",
+        "maxWorkers": 1
+      },
+      "jest": {
+        "setupFilesAfterEnv": ["<rootDir>/mobile/setup.js"]
+      }
+    },
+    "apps": {
+      "ios.debug": {
+        "type": "ios.app",
+        "binaryPath": "../../apps/capture-mobile/ios/build/Build/Products/Debug-iphonesimulator/EquipmentCapture.app"
+      },
+      "android.debug": {
+        "type": "android.apk",
+        "binaryPath": "../../apps/capture-mobile/android/app/build/outputs/apk/debug/app-debug.apk"
+      }
+    },
+    "devices": {
+      "simulator": {
+        "type": "ios.simulator",
+        "device": {
+          "type": "iPhone 14"
+        }
+      },
+      "emulator": {
+        "type": "android.emulator",
+        "device": {
+          "avdName": "Pixel_7_API_33"
+        }
+      }
+    },
+    "configurations": {
+      "ios.sim.debug": {
+        "device": "simulator",
+        "app": "ios.debug"
+      },
+      "android.emu.debug": {
+        "device": "emulator", 
+        "app": "android.debug"
+      }
+    }
+  }
+}

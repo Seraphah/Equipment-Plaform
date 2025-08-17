@@ -1,0 +1,10 @@
+packages:
+  # Bounded contexts
+  - 'contexts/identity-access/*'
+  - 'contexts/catalog/*'
+  - 'contexts/valuation/*'
+  - 'contexts/distribution/*'
+  - 'contexts/sales/*'
+  - 'contexts/foundation/*'
+  # Shared utilities
+  - 'shared/*'

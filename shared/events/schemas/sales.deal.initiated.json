@@ -1,0 +1,90 @@
+{
+  "eventType": "sales.deal.initiated",
+  "version": "1.0.0",
+  "schema": {
+    "type": "object",
+    "required": ["dealId", "equipmentId", "buyerId", "sellerId", "askingPrice"],
+    "properties": {
+      "dealId": {
+        "type": "string",
+        "description": "Unique deal identifier"
+      },
+      "equipmentId": {
+        "type": "string",
+        "description": "Equipment being sold"
+      },
+      "buyerId": {
+        "type": "string",
+        "description": "Buyer user ID"
+      },
+      "sellerId": {
+        "type": "string",
+        "description": "Seller user ID"
+      },
+      "askingPrice": {
+        "type": "object",
+        "required": ["amount", "currency"],
+        "properties": {
+          "amount": { "type": "number", "minimum": 0 },
+          "currency": { "type": "string", "enum": ["USD", "CAD"] }
+        }
+      },
+      "offerPrice": {
+        "type": "object",
+        "properties": {
+          "amount": { "type": "number", "minimum": 0 },
+          "currency": { "type": "string", "enum": ["USD", "CAD"] }
+        }
+      },
+      "paymentMethod": {
+        "type": "string",
+        "enum": ["wire", "etransfer"],
+        "description": "Manual payment method"
+      },
+      "terms": {
+        "type": "object",
+        "properties": {
+          "inspectionPeriod": { "type": "integer", "description": "Days for inspection" },
+          "deliveryTerms": { "type": "string" },
+          "warranty": { "type": "string" }
+        }
+      }
+    },
+    "metadata": {
+      "piiFields": ["buyerId", "sellerId"],
+      "retentionDays": 2555
+    }
+  },
+  "examples": [
+    {
+      "eventId": "01HN234567890BCDEFGHIJKLMNO",
+      "eventType": "sales.deal.initiated",
+      "eventTime": "2024-01-15T14:45:00Z",
+      "producerId": "sales-service",
+      "tenantId": "tenant-abc123",
+      "traceId": "trace-deal-001",
+      "idempotencyKey": "idem-deal-001",
+      "version": "1.0.0",
+      "data": {
+        "dealId": "deal-67890",
+        "equipmentId": "eq-12345",
+        "buyerId": "user-buyer-001",
+        "sellerId": "user-seller-001",
+        "askingPrice": {
+          "amount": 185000,
+          "currency": "USD"
+        },
+        "offerPrice": {
+          "amount": 175000,
+          "currency": "USD"
+        },
+        "paymentMethod": "wire",
+        "terms": {
+          "inspectionPeriod": 7,
+          "deliveryTerms": "FOB seller location",
+          "warranty": "As-is"
+        }
+      }
+    }
+  ]
+}
